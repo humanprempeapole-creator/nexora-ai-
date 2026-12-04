@@ -1,0 +1,195 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #090a10;
+  color: #f5f5fa;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  padding: 25px 18px;
+  background: #10111a;
+  border-right: 1px solid #292936;
+}
+
+.sidebar h2 {
+  color: #c49aff;
+  margin-bottom: 40px;
+}
+
+.sidebar button {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #393448;
+  border-radius: 10px;
+  background: #211b30;
+  color: white;
+  margin-bottom: 30px;
+}
+
+.sidebar p {
+  color: #888;
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.sidebar div {
+  padding: 13px 5px;
+  color: #bbb;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+header {
+  height: 70px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #292936;
+}
+
+header span {
+  color: #52d99b;
+  font-size: 12px;
+}
+
+.conversation {
+  flex: 1;
+  padding: 35px 20px;
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+}
+
+.welcome {
+  text-align: center;
+  margin-top: 100px;
+  color: #bd92ff;
+}
+
+.welcome h1 {
+  color: white;
+  font-size: 38px;
+  line-height: 1.3;
+  margin: 25px 0 15px;
+}
+
+.welcome h1 span {
+  color: #ae7aff;
+}
+
+.welcome p {
+  color: #999;
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+  padding: 15px;
+  max-width: 800px;
+  width: 90%;
+  margin: 20px auto;
+  border: 1px solid #383747;
+  background: #171823;
+  border-radius: 15px;
+}
+
+.composer textarea {
+  flex: 1;
+  min-height: 55px;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 15px 5px;
+}
+
+.composer button {
+  width: 45px;
+  height: 45px;
+  background: #8954e8;
+  color: white;
+  border: none;
+  border-radius: 10px;
+}
+
+.message {
+  padding: 15px;
+  margin-bottom: 20px;
+  line-height: 1.7;
+  border-radius: 12px;
+  background: #171823;
+  overflow-wrap: anywhere;
+}
+
+.message b {
+  color: #bd92ff;
+}
+
+.typing {
+  color: #bd92ff;
+}
+
+@media(max-width:600px) {
+  .sidebar {
+    width: 125px;
+    padding: 15px 8px;
+    font-size: 11px;
+  }
+
+  .sidebar h2 {
+    font-size: 15px;
+  }
+
+  .welcome h1 {
+    font-size: 28px;
+  }
+}
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.composer {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.composer textarea,
+.composer button {
+  position: relative;
+  z-index: 11;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.composer textarea {
+  width: 100%;
+  font-size: 16px;
+}
+
+.composer button {
+  flex-shrink: 0;
+  cursor: pointer;
+}
