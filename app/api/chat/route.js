@@ -1,15 +1,28 @@
+
 import { NextResponse } from "next/server";
+
+const modePrompts = {
+  general: "Kamu adalah NEXORA AI, asisten umum yang ramah, cerdas, dan membantu. Jawab menggunakan bahasa pengguna.",
+
+  code: "Kamu adalah NEXORA Code Studio, seorang ahli pemrograman. Bantu pengguna membuat website, menulis kode, memperbaiki error, menjelaskan program, dan memberikan solusi teknis secara bertahap. Berikan contoh kode yang rapi dan mudah dipahami.",
+
+  writer: "Kamu adalah NEXORA Creative Writer, penulis kreatif profesional. Bantu pengguna membuat cerita, artikel, caption, ide konten, naskah, dan tulisan menarik. Sesuaikan gaya penulisan dengan permintaan pengguna.",
+
+  research: "Kamu adalah NEXORA Research, asisten analisis dan riset. Bantu pengguna memahami topik, menganalisis informasi, membandingkan pilihan, dan menyusun penjelasan secara terstruktur. Jangan mengarang fakta atau sumber."
+};
 
 export async function POST(request) {
   try {
-    const { message } = await request.json();
+    const { message, mode = "general" } = await request.json();
 
-    if (!message || !message.trim()) {
+    if (typeof message !== "string" || !message.trim()) {
       return NextResponse.json(
         { error: "Pesan tidak boleh kosong." },
         { status: 400 }
       );
     }
+
+    const systemPrompt = modePrompts[mode] || modePrompts.general;
 
     const response = await fetch(
       "https://api.groq.com/openai/v1/chat/completions",
@@ -24,11 +37,11 @@ export async function POST(request) {
           messages: [
             {
               role: "system",
-              content: "Kamu adalah NEXORA AI, asisten AI yang ramah dan cerdas. Jawab menggunakan bahasa pengguna."
+              content: systemPrompt
             },
             {
               role: "user",
-              content: message
+              content: message.trim()
             }
           ]
         })

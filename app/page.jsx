@@ -9,18 +9,69 @@ import {
   Plus,
   Code,
   PenTool,
-  Search
+  Search,
+  Bot,
+  X,
+  History,
+  Settings,
+  MessageSquare,
+  ChevronRight
 } from "lucide-react";
+
+const modes = [
+  {
+    id: "general",
+    name: "AI Assistant",
+    description: "Asisten pintar untuk segala kebutuhan.",
+    icon: Bot
+  },
+  {
+    id: "code",
+    name: "Code Studio",
+    description: "Teman coding, programmer, dan developer.",
+    icon: Code
+  },
+  {
+    id: "writer",
+    name: "Creative Writer",
+    description: "Buat cerita, artikel, dan ide kreatif.",
+    icon: PenTool
+  },
+  {
+    id: "research",
+    name: "Research",
+    description: "Bantu analisis dan riset berbagai topik.",
+    icon: Search
+  }
+];
 
 export default function Home() {
   const [message, setMessage] = useState("");
   const [chat, setChat] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [activeMode, setActiveMode] = useState("general");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  const currentMode =
+    modes.find((mode) => mode.id === activeMode) || modes[0];
+
+  function changeMode(mode) {
+    setActiveMode(mode);
+    setChat([]);
+    setSidebarOpen(false);
+  }
+
+  function newChat() {
+    setChat([]);
+    setMessage("");
+    setSidebarOpen(false);
+  }
 
   async function sendMessage() {
     if (!message.trim() || loading) return;
 
     const question = message.trim();
+    const selectedMode = activeMode;
 
     setMessage("");
     setChat((prev) => [
@@ -38,7 +89,7 @@ export default function Home() {
         },
         body: JSON.stringify({
           message: question,
-          mode: "general"
+          mode: selectedMode
         })
       });
 
@@ -70,40 +121,178 @@ export default function Home() {
 
   return (
     <main className="app">
-      <aside className="sidebar">
-        <h2>
-          <Sparkles /> NEXORA AI
-        </h2>
+      {sidebarOpen && (
+        <div
+          className="sidebar-overlay"
+          onClick={() => setSidebarOpen(false)}
+        />
+      )}
 
-        <button onClick={() => setChat([])}>
-          <Plus /> New Chat
+      <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
+        <div className="sidebar-brand">
+          <div className="brand-icon">
+            <Sparkles />
+          </div>
+          <h2>NEXORA AI</h2>
+          <button
+            className="close-sidebar"
+            onClick={() => setSidebarOpen(false)}
+            aria-label="Tutup menu"
+          >
+            <X />
+          </button>
+        </div>
+
+        <button className="new-chat" onClick={newChat}>
+          <Plus />
+          <span>New Chat</span>
         </button>
 
-        <p>YOUR WORKSPACE</p>
+        <p className="sidebar-label">YOUR WORKSPACE</p>
 
-        <div><Sparkles /> AI Assistant</div>
-        <div><Code /> Code Studio</div>
-        <div><PenTool /> Creative Writer</div>
-        <div><Search /> Research</div>
+        <div className="mode-list">
+          {modes.map((mode) => {
+            const Icon = mode.icon;
+
+            return (
+              <button
+                key={mode.id}
+                className={`mode-button ${
+                  activeMode === mode.id ? "active" : ""
+                }`}
+                onClick={() => changeMode(mode.id)}
+              >
+                <Icon />
+                <span>{mode.name}</span>
+                {activeMode === mode.id && (
+                  <ChevronRight className="mode-arrow" />
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="sidebar-label">YOUR SPACE</p>
+
+        <button className="side-link" onClick={newChat}>
+          <MessageSquare />
+          <span>Chat Baru</span>
+        </button>
+
+        <button
+          className="side-link"
+          onClick={() => alert("Fitur riwayat chat akan kita buat berikutnya.")}
+        >
+          <History />
+          <span>Riwayat Chat</span>
+        </button>
+
+        <div className="sidebar-bottom">
+          <button
+            className="side-link"
+            onClick={() => alert("Pengaturan akan kita buat berikutnya.")}
+          >
+            <Settings />
+            <span>Pengaturan</span>
+          </button>
+
+          <div className="user-profile">
+            <div className="user-avatar">N</div>
+            <div>
+              <b>NEXORA User</b>
+              <small>Personal Workspace</small>
+            </div>
+          </div>
+        </div>
       </aside>
 
       <section className="main">
-        <header>
-          <Menu />
-          <b>NEXORA AI</b>
-          <span>● Online</span>
+        <header className="topbar">
+          <div className="topbar-left">
+            <button
+              className="menu-button"
+              onClick={() => setSidebarOpen(true)}
+              aria-label="Buka menu"
+            >
+              <Menu />
+            </button>
+            <div>
+              <b>NEXORA AI</b>
+              <small>{currentMode.name}</small>
+            </div>
+          </div>
+
+          <div className="online-status">
+            <span className="online-dot" />
+            Online
+          </div>
         </header>
 
         <div className="conversation">
           {chat.length === 0 ? (
             <div className="welcome">
-              <Sparkles size={45} />
+              <div className="welcome-icon">
+                <Sparkles size={32} />
+              </div>
+
+              <p className="welcome-eyebrow">
+                YOUR INTELLIGENT WORKSPACE
+              </p>
+
               <h1>
                 Imagine more.
                 <br />
                 <span>Create with NEXORA.</span>
               </h1>
-              <p>Your intelligent AI workspace.</p>
+
+              <p className="welcome-description">
+                {currentMode.description}
+              </p>
+
+              <div className="welcome-mode">
+                <currentMode.icon size={17} />
+                <span>Mode: {currentMode.name}</span>
+              </div>
+
+              <div className="suggestion-list">
+                {activeMode === "code" ? (
+                  <>
+                    <button onClick={() => setMessage("Bantu saya membuat website modern dengan React.")}>
+                      Buat website React
+                    </button>
+                    <button onClick={() => setMessage("Jelaskan cara memperbaiki error JavaScript.")}>
+                      Perbaiki kode
+                    </button>
+                  </>
+                ) : activeMode === "writer" ? (
+                  <>
+                    <button onClick={() => setMessage("Buatkan cerita inspiratif yang menarik.")}>
+                      Buat cerita
+                    </button>
+                    <button onClick={() => setMessage("Bantu saya menulis artikel profesional.")}>
+                      Tulis artikel
+                    </button>
+                  </>
+                ) : activeMode === "research" ? (
+                  <>
+                    <button onClick={() => setMessage("Bantu saya menganalisis teknologi AI.")}>
+                      Analisis teknologi AI
+                    </button>
+                    <button onClick={() => setMessage("Jelaskan sebuah topik secara mendalam.")}>
+                      Pelajari sebuah topik
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button onClick={() => setMessage("Apa saja yang bisa kamu bantu?")}>
+                      Kenali NEXORA AI
+                    </button>
+                    <button onClick={() => setMessage("Bantu saya membuat rencana belajar.")}>
+                      Buat rencana belajar
+                    </button>
+                  </>
+                )}
+              </div>
             </div>
           ) : (
             chat.map((item, index) => (
@@ -112,9 +301,7 @@ export default function Home() {
                 key={index}
               >
                 <b>
-                  {item.role === "user"
-                    ? "YOU"
-                    : "NEXORA AI"}
+                  {item.role === "user" ? "YOU" : "NEXORA AI"}
                 </b>
                 <p>{item.content}</p>
               </div>
@@ -133,15 +320,12 @@ export default function Home() {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={(e) => {
-              if (
-                e.key === "Enter" &&
-                !e.shiftKey
-              ) {
+              if (e.key === "Enter" && !e.shiftKey) {
                 e.preventDefault();
                 sendMessage();
               }
             }}
-            placeholder="Message NEXORA AI..."
+            placeholder={`Message ${currentMode.name}...`}
           />
 
           <button
@@ -152,11 +336,14 @@ export default function Home() {
             <Send />
           </button>
         </div>
+
+        <p className="footer-note">
+          NEXORA AI can make mistakes. Check important information.
+        </p>
       </section>
     </main>
   );
 }
-
 
 
   
