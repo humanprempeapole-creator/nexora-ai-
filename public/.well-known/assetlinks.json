@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nexora.prime",
+      "sha256_cert_fingerprints": [
+        "A0:64:BA:AB:7A:70:E3:41:A2:2E:C3:AF:00:F4:D7:10:5B:3F:8B:D4:C3:BD:8F:88:A5:A3:F6:85:84:73:BA:D1"
+      ]
+    }
+  }
+]
